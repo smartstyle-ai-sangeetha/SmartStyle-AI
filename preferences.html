@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Preferences | SmartStyle AI</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f6fa;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #ddd;
+        }
+
+        h1 {
+            color: #29213f;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background: #8066a8;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:disabled {
+            opacity: 0.7;
+            cursor: wait;
+        }
+
+        .message {
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 7px;
+            background: #e8f5e9;
+            color: #256029;
+        }
+
+        a {
+            color: #8066a8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My Style Preferences</h1>
+
+    <p>Select your favourite fashion preferences.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form action="{{ url_for('save_preferences') }}"
+          method="POST"
+          onsubmit="document.getElementById('saveBtn').disabled=true;
+                    document.getElementById('saveBtn').innerText='Saving...';">
+
+        <label>Favourite Colour</label>
+
+        <select name="favourite_colour" required>
+            <option value="">Choose Colour</option>
+
+            <option value="Blue" {% if saved_preferences and saved_preferences['favourite_colour'] == 'Blue' %}selected{% endif %}>Blue</option>
+            <option value="Black" {% if saved_preferences and saved_preferences['favourite_colour'] == 'Black' %}selected{% endif %}>Black</option>
+            <option value="White" {% if saved_preferences and saved_preferences['favourite_colour'] == 'White' %}selected{% endif %}>White</option>
+            <option value="Red" {% if saved_preferences and saved_preferences['favourite_colour'] == 'Red' %}selected{% endif %}>Red</option>
+            <option value="Pink" {% if saved_preferences and saved_preferences['favourite_colour'] == 'Pink' %}selected{% endif %}>Pink</option>
+            <option value="Purple" {% if saved_preferences and saved_preferences['favourite_colour'] == 'Purple' %}selected{% endif %}>Purple</option>
+            <option value="Green" {% if saved_preferences and saved_preferences['favourite_colour'] == 'Green' %}selected{% endif %}>Green</option>
+        </select>
+
+        <label>Preferred Style</label>
+
+        <select name="preferred_style" required>
+            <option value="">Choose Style</option>
+
+            <option value="Casual" {% if saved_preferences and saved_preferences['preferred_style'] == 'Casual' %}selected{% endif %}>Casual</option>
+            <option value="Formal" {% if saved_preferences and saved_preferences['preferred_style'] == 'Formal' %}selected{% endif %}>Formal</option>
+            <option value="Traditional" {% if saved_preferences and saved_preferences['preferred_style'] == 'Traditional' %}selected{% endif %}>Traditional</option>
+            <option value="Western" {% if saved_preferences and saved_preferences['preferred_style'] == 'Western' %}selected{% endif %}>Western</option>
+        </select>
+
+        <label>Preferred Occasion</label>
+
+        <select name="preferred_occasion" required>
+            <option value="">Choose Occasion</option>
+
+            <option value="College" {% if saved_preferences and saved_preferences['preferred_occasion'] == 'College' %}selected{% endif %}>College</option>
+            <option value="Office" {% if saved_preferences and saved_preferences['preferred_occasion'] == 'Office' %}selected{% endif %}>Office</option>
+            <option value="Party" {% if saved_preferences and saved_preferences['preferred_occasion'] == 'Party' %}selected{% endif %}>Party</option>
+            <option value="Wedding" {% if saved_preferences and saved_preferences['preferred_occasion'] == 'Wedding' %}selected{% endif %}>Wedding</option>
+        </select>
+
+        <button type="submit" id="saveBtn">
+            Save My Preferences
+        </button>
+
+    </form>
+
+    <p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+
+</div>
+
+</body>
+</html>

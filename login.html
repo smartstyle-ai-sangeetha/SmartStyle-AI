@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | SmartStyle AI</title>
+
+    <link rel="stylesheet"
+          href="/static/css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h2>SmartStyle AI</h2>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/register">Create Account</a>
+        </nav>
+    </header>
+
+    <main class="hero">
+
+        <div class="hero-content">
+
+            <p class="tagline">WELCOME BACK</p>
+
+            <h1>Login to SmartStyle AI</h1>
+
+            <p class="description">
+                Access your personal fashion intelligence dashboard.
+            </p>
+
+            <form action="/login" method="POST">
+
+                <h2>Login</h2>
+
+                {% with messages = get_flashed_messages() %}
+                    {% for message in messages %}
+                        <p style="color:red; font-weight:bold;">
+                            {{ message }}
+                        </p>
+                    {% endfor %}
+                {% endwith %}
+
+                <label>Email Address</label>
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit">Login</button>
+
+                <p>
+                    Don't have an account?
+                    <a href="/register">Create Account</a>
+                </p>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 SmartStyle AI</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Feedback | SmartStyle AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .feedback-history {
+            max-width: 750px;
+            margin: 30px auto;
+            padding: 25px;
+        }
+
+        .feedback-item {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            text-align: left;
+        }
+
+        .rating {
+            color: #8066a8;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .feedback-date {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #8066a8;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>SmartStyle AI</h2>
+
+        <nav>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/feedback">Feedback</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </header>
+
+    <main class="hero">
+
+        <h1>My Feedback History</h1>
+
+        <p class="description">
+            View your previously submitted feedback.
+        </p>
+
+        <div class="feedback-history">
+
+            {% if feedbacks %}
+
+                {% for item in feedbacks %}
+
+                <div class="feedback-item">
+
+                    <p class="rating">
+                        Rating: {{ item.rating }} / 5
+                    </p>
+
+                    <p>{{ item.message }}</p>
+
+                    <p class="feedback-date">
+                        Submitted: {{ item.created_at }}
+                    </p>
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="feedback-item">
+                    <h3>No Feedback Yet</h3>
+
+                    <p>
+                        You have not submitted any feedback.
+                    </p>
+                </div>
+
+            {% endif %}
+
+            <a href="/dashboard" class="back-link">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 SmartStyle AI</p>
+    </footer>
+
+</body>
+</html>

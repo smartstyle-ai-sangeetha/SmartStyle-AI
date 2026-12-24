@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Feedback | SmartStyle AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h2>SmartStyle AI</h2>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </header>
+
+    <main class="hero">
+
+        <div class="hero-content">
+
+            <p class="tagline">WE VALUE YOUR EXPERIENCE</p>
+
+            <h1>Share Your Feedback</h1>
+
+            <p class="description">
+                Help us improve SmartStyle AI with your valuable feedback.
+            </p>
+
+            <form action="/feedback" method="POST">
+
+                <h2>Rate Your Experience</h2>
+
+                {% with messages = get_flashed_messages() %}
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                {% endwith %}
+
+                <label for="rating">Your Rating</label>
+
+                <select name="rating" id="rating" required>
+                    <option value="">Select Rating</option>
+                    <option value="5">5 - Excellent</option>
+                    <option value="4">4 - Very Good</option>
+                    <option value="3">3 - Good</option>
+                    <option value="2">2 - Average</option>
+                    <option value="1">1 - Needs Improvement</option>
+                </select>
+
+                <label for="message">Your Feedback</label>
+
+                <textarea
+                    name="message"
+                    id="message"
+                    rows="5"
+                    placeholder="Share your experience..."
+                    required
+                ></textarea>
+
+                <button type="submit">
+                    Submit Feedback
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 SmartStyle AI</p>
+    </footer>
+
+</body>
+</html>

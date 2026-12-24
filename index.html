@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartStyle AI | Personal Fashion Intelligence</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h2>SmartStyle AI</h2>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}" class="nav-btn">Get Started</a>
+        </nav>
+    </header>
+
+    <main class="hero">
+        <div class="hero-content">
+
+            <p class="tagline">YOUR PERSONAL FASHION ASSISTANT</p>
+
+            <h1>
+                Discover Your<br>
+                <span>Personal Style</span>
+            </h1>
+
+            <p class="description">
+                Experience intelligent fashion recommendations
+                based on your outfit, occasion, weather and preferences.
+            </p>
+
+            <a href="{{ url_for('register') }}" class="explore-btn">
+                Explore Your Style →
+            </a>
+
+        </div>
+    </main>
+
+    <section id="about">
+        <h2>Fashion Meets Intelligence</h2>
+
+        <p>
+            SmartStyle AI helps you discover outfit compatibility
+            through context-aware fashion intelligence and
+            personalized styling recommendations.
+        </p>
+    </section>
+
+    <section id="features">
+        <h2>Explore Our Features</h2>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <h3>Visual Compatibility</h3>
+                <p>Discover outfit combinations using visual analysis.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Colour Analysis</h3>
+                <p>Explore matching colours for your outfits.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Personal Styling</h3>
+                <p>Get recommendations based on your preferences.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Context Awareness</h3>
+                <p>Find outfit suggestions based on occasion and weather.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 SmartStyle AI. All rights reserved.</p>
+        <p>Personal Fashion Intelligence</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

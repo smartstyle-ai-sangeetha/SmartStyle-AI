@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Context Awareness | SmartStyle AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .context-container {
+            max-width: 850px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+        .context-container h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .context-container p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+        .context-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .context-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        .context-form select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+        .context-form button {
+            grid-column: 1 / -1;
+            padding: 14px;
+            background: #222;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        @media (max-width: 600px) {
+            .context-form { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="context-container">
+        <h1>Context-Aware Fashion Recommendations</h1>
+        <p>Choose your preferences to receive suitable outfit suggestions.</p>
+
+        <form class="context-form" method="POST" action="{{ url_for('context') }}">
+
+            <div>
+                <label for="occasion">Occasion</label>
+                <select name="occasion" id="occasion" required>
+                    <option value="">Select Occasion</option>
+                    <option>College</option>
+                    <option>Office</option>
+                    <option>Party</option>
+                    <option>Wedding</option>
+                    <option>Casual Outing</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="weather">Weather</label>
+                <select name="weather" id="weather" required>
+                    <option value="">Select Weather</option>
+                    <option>Sunny</option>
+                    <option>Rainy</option>
+                    <option>Cold</option>
+                    <option>Normal</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="style">Preferred Style</label>
+                <select name="style" id="style" required>
+                    <option value="">Select Style</option>
+                    <option>Casual</option>
+                    <option>Formal</option>
+                    <option>Traditional</option>
+                    <option>Western</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="colour">Favourite Colour</label>
+                <select name="colour" id="colour" required>
+                    <option value="">Select Colour</option>
+                    <option>Black</option>
+                    <option>White</option>
+                    <option>Blue</option>
+                    <option>Red</option>
+                    <option>Pink</option>
+                </select>
+            </div>
+
+            <button type="submit">Get My Recommendations</button>
+        </form>
+    </div>
+
+</body>
+</html>

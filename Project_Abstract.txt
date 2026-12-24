@@ -1,0 +1,5 @@
+﻿PROJECT ABSTRACT
+Title: Personal Fashion Intelligence Through Context-Aware Visual Compatibility Learning
+SmartStyle AI is a web-based fashion assistance system designed to help users explore outfit colour compatibility and context-aware style suggestions. Users can register and log in, upload outfit images, and view the dominant colour detected in the uploaded image. The system suggests compatible colours and provides outfit recommendations based on occasion, weather, and preferred style.
+The application also includes an outfit colour transformation feature that helps users preview clothing colour changes. Flask is used for the web application backend, while SQLite stores user information and application data.
+The main objective of SmartStyle AI is to provide a simple and personalised fashion assistance experience through image processing and context-aware recommendations.
